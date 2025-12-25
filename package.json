@@ -1,0 +1,65 @@
+{
+  "name": "agenttui",
+  "version": "0.1.0",
+  "description": "Multi-pane AI chat terminal interface with HITL tool approval",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "agenttui": "./dist/cli.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.1.62",
+    "eventsource-parser": "^1.1.2",
+    "zustand": "^4.5.0",
+    "better-sqlite3": "^11.0.0",
+    "zod": "^3.22.4",
+    "toml": "^3.0.0",
+    "date-fns": "^3.0.0",
+    "chalk": "^5.3.0",
+    "diff": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/diff": "^5.2.0",
+    "typescript": "^5.3.0",
+    "tsx": "^4.7.0",
+    "vitest": "^1.2.0",
+    "@vitest/coverage-v8": "^1.2.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint-plugin-security": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "bun": ">=1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/risingtidesdev/AgentTUI.git"
+  },
+  "keywords": [
+    "tui",
+    "terminal",
+    "ai",
+    "chat",
+    "openrouter",
+    "claude",
+    "gpt",
+    "agent"
+  ],
+  "author": "risingtidesdev",
+  "license": "MIT"
+}
