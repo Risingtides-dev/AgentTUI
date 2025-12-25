@@ -8,10 +8,11 @@ import { createCliRenderer } from '@opentui/core';
 
 // Placeholder for future implementation
 async function main(): Promise<void> {
+  /* eslint-disable no-console */
   console.log('AgentTUI v0.1.0');
   console.log('================');
   console.log('');
-  console.log('🚧 Under Construction');
+  console.log('Under Construction');
   console.log('');
   console.log('This is the entry point for AgentTUI.');
   console.log('Full implementation coming soon!');
@@ -25,34 +26,37 @@ async function main(): Promise<void> {
 
   // Validate OpenTUI is working
   try {
-    const renderer = createCliRenderer({
-      fps: 60,
-      fullScreen: false,
+    const renderer = await createCliRenderer({
+      targetFps: 60,
+      useAlternateScreen: false,
     });
 
-    console.log('✓ OpenTUI renderer initialized');
+    console.log('[OK] OpenTUI renderer initialized');
 
     // Clean up
     renderer.destroy();
   } catch (error) {
-    console.error('✗ OpenTUI initialization failed:', error);
+    console.error('[FAIL] OpenTUI initialization failed:', error);
     process.exit(1);
   }
 
   // Check for API key
   const apiKey = process.env['OPENROUTER_API_KEY'];
   if (apiKey) {
-    console.log('✓ OPENROUTER_API_KEY found');
+    console.log('[OK] OPENROUTER_API_KEY found');
   } else {
-    console.log('⚠ OPENROUTER_API_KEY not set');
+    console.log('[WARN] OPENROUTER_API_KEY not set');
     console.log('  Set it with: export OPENROUTER_API_KEY=sk-or-...');
   }
 
   console.log('');
   console.log('Run `bun run dev` to start development mode.');
+  /* eslint-enable no-console */
 }
 
-main().catch((error) => {
+main().catch((error: unknown) => {
+  /* eslint-disable no-console */
   console.error('Fatal error:', error);
+  /* eslint-enable no-console */
   process.exit(1);
 });
