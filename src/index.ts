@@ -5,55 +5,70 @@
  */
 
 import { createCliRenderer } from '@opentui/core';
+import { AppShell } from './components/layout/AppShell';
+import { useAppStore } from './state/app-state';
+import { getAPIKey, maskAPIKey } from './services/api-key';
 
-// Placeholder for future implementation
 async function main(): Promise<void> {
   /* eslint-disable no-console */
-  console.log('AgentTUI v0.1.0');
-  console.log('================');
-  console.log('');
-  console.log('Under Construction');
-  console.log('');
-  console.log('This is the entry point for AgentTUI.');
-  console.log('Full implementation coming soon!');
-  console.log('');
-  console.log('Project Structure:');
-  console.log('  src/components/  - UI components');
-  console.log('  src/services/    - API & persistence');
-  console.log('  src/state/       - State management');
-  console.log('  src/utils/       - Utilities');
-  console.log('');
-
   // Check for API key first (before OpenTUI messes with terminal)
-  const apiKey = process.env['OPENROUTER_API_KEY'];
-  if (apiKey) {
-    const masked = `${apiKey.slice(0, 12)}...${apiKey.slice(-4)}`;
-    console.log(`[OK] OPENROUTER_API_KEY found (${masked})`);
-  } else {
-    console.log('[WARN] OPENROUTER_API_KEY not set');
-    console.log('  Set it with: export OPENROUTER_API_KEY=sk-or-...');
+  try {
+    const apiKey = await getAPIKey();
+    const masked = maskAPIKey(apiKey);
+    console.log(`[OK] API key found (${masked})`);
+  } catch (error) {
+    console.warn('[WARN] API key not found');
+    console.warn('  Set it with: agenttui config set-key <key>');
+    console.warn('  Or use: export OPENROUTER_API_KEY=sk-or-...');
+    console.warn('');
+    console.warn('Continuing without API key (some features will be disabled)');
   }
 
   console.log('');
 
-  // Validate OpenTUI is working
+  // Initialize OpenTUI renderer
+  let renderer;
   try {
-    const renderer = await createCliRenderer({
+    renderer = await createCliRenderer({
       targetFps: 60,
-      useAlternateScreen: false,
+      useAlternateScreen: true,
+      exitOnCtrlC: true,
     });
-
-    console.log('[OK] OpenTUI renderer initialized');
-
-    // Clean up
-    renderer.destroy();
   } catch (error) {
     console.error('[FAIL] OpenTUI initialization failed:', error);
     process.exit(1);
   }
 
-  console.log('');
-  console.log('Run `bun run dev` to start development mode.');
+  // Initialize application state
+  const store = useAppStore.getState();
+
+  // Create initial pane and session
+  const sessionId = store.createSession();
+  store.createPane(sessionId);
+
+  // Create AppShell
+  const appShell = new AppShell({ renderer });
+
+  // Render placeholder if no panes have content yet
+  appShell.renderPlaceholder();
+
+  // Set up cleanup
+  const cleanup = (): void => {
+    appShell.destroy();
+    renderer.destroy();
+    console.log('\n[OK] AgentTUI shutdown complete\n');
+    process.exit(0);
+  };
+
+  // Handle process signals
+  process.on('SIGINT', cleanup);
+  process.on('SIGTERM', cleanup);
+
+  // Start rendering
+  renderer.start();
+
+  console.log('[OK] AgentTUI started');
+  console.log('Press Ctrl+C to exit\n');
   /* eslint-enable no-console */
 }
 
