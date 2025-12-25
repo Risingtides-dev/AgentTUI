@@ -24,6 +24,18 @@ async function main(): Promise<void> {
   console.log('  src/utils/       - Utilities');
   console.log('');
 
+  // Check for API key first (before OpenTUI messes with terminal)
+  const apiKey = process.env['OPENROUTER_API_KEY'];
+  if (apiKey) {
+    const masked = `${apiKey.slice(0, 12)}...${apiKey.slice(-4)}`;
+    console.log(`[OK] OPENROUTER_API_KEY found (${masked})`);
+  } else {
+    console.log('[WARN] OPENROUTER_API_KEY not set');
+    console.log('  Set it with: export OPENROUTER_API_KEY=sk-or-...');
+  }
+
+  console.log('');
+
   // Validate OpenTUI is working
   try {
     const renderer = await createCliRenderer({
@@ -38,15 +50,6 @@ async function main(): Promise<void> {
   } catch (error) {
     console.error('[FAIL] OpenTUI initialization failed:', error);
     process.exit(1);
-  }
-
-  // Check for API key
-  const apiKey = process.env['OPENROUTER_API_KEY'];
-  if (apiKey) {
-    console.log('[OK] OPENROUTER_API_KEY found');
-  } else {
-    console.log('[WARN] OPENROUTER_API_KEY not set');
-    console.log('  Set it with: export OPENROUTER_API_KEY=sk-or-...');
   }
 
   console.log('');
