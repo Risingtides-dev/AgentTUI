@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "neovim": {
+      "command": "mcp-neovim-server",
+      "args": [],
+      "env": {
+        "NVIM_SOCKET_PATH": "/tmp/nvim-mcp.sock"
+      }
+    },
+    "tui-preview": {
+      "command": "bun",
+      "args": ["run", "/Users/risingtidesdev/dev/AgentTUI/tools/mcp-tui-preview/index.ts"],
+      "env": {}
+    }
+  }
+}

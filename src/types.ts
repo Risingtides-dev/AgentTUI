@@ -265,3 +265,48 @@ export type AppEvent =
   | { type: 'STREAM_TOKEN'; sessionId: string; token: string }
   | { type: 'STREAM_END'; sessionId: string }
   | { type: 'STREAM_ERROR'; sessionId: string; error: string };
+
+// ============================================================================
+// Ink TUI (Agent Manager) Types
+// ============================================================================
+
+export type AgentToolName =
+  | 'read'
+  | 'glob'
+  | 'grep'
+  | 'edit'
+  | 'bash'
+  | 'write'
+  | 'task';
+
+export type AgentPermissionLevel = 'allow' | 'ask' | 'deny';
+
+export interface AgentConfig {
+  name: string;
+  description: string;
+  model: string;
+  mode: 'subagent';
+  maxSteps: number;
+  tools: AgentToolName[];
+  permissions: Partial<Record<'edit' | 'bash', AgentPermissionLevel>>;
+  systemPrompt?: string;
+  sourcePath?: string; // file path on disk
+}
+
+export type OpenCodeSessionStatus = 'idle' | 'running' | 'error';
+
+export interface OpenCodeSession {
+  id: string;
+  title: string;
+  status: OpenCodeSessionStatus;
+  messageCount: number;
+}
+
+export type OpenCodeMessageRole = 'user' | 'assistant' | 'system' | 'tool';
+
+export interface OpenCodeMessage {
+  id: string;
+  role: OpenCodeMessageRole;
+  content: string;
+  createdAt?: string;
+}

@@ -1,0 +1,23 @@
+{
+  "setup-worktree": [
+    "npm install"
+  ],
+  "worktrees": {
+    "dev": {
+      "branch": "develop",
+      "path": "../dev"
+    },
+    "feature-agent-tui": {
+      "branch": "feature/agent-tui",
+      "path": "../feature-agent-tui"
+    },
+    "main": {
+      "branch": "main",
+      "path": "../main"
+    }
+  }
+}
+
+
+
+
