@@ -7,6 +7,7 @@ AgentTUI is a multi-pane AI chat terminal interface built on OpenTUI (Zig + Type
 ## Tech Stack
 
 - **UI Framework**: OpenTUI (@opentui/core) - Zig native renderer + TypeScript API
+  - **⚠️ NOTE**: See `docs/UI_INVESTIGATION_REPORT.md` for recommendation to migrate to Ink
 - **State Management**: Zustand
 - **Persistence**: SQLite (better-sqlite3) + in-memory hybrid
 - **API**: OpenRouter (SSE streaming)
@@ -182,6 +183,11 @@ AGENTTUI_SAFE_MODE=1          # Disable all auto-approvals
 - `.claude/agents/` - Specialist agent prompts
 - `docs/ARCHITECTURE.md` - Detailed architecture
 - `docs/SECURITY.md` - Security guidelines
+- `docs/UI_INVESTIGATION_REPORT.md` - ⭐ **NEW**: UI framework investigation & recommendations
+- `docs/UI_MIGRATION_GUIDE.md` - Migration path from OpenTUI to Ink
+- `docs/CHARM_PATTERNS.md` - Charm-style UI patterns for TypeScript
+- `docs/QUICK_REFERENCE.md` - Developer cheat sheet
+- `examples/ink-prototype.tsx` - Working Ink-based prototype
 - `src/index.ts` - Entry point
 
 ## Agent Specialists
