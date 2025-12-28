@@ -4,6 +4,54 @@
 
 AgentTUI is a multi-pane AI chat terminal interface built on OpenTUI (Zig + TypeScript). It enables developers to run multiple AI agents simultaneously with real-time thinking streams and human-in-the-loop (HITL) tool approval.
 
+## Multi-Terminal Coordination
+
+This project uses **agent coordination across multiple Claude sessions** for parallel development:
+
+### Active Sessions
+- **bubble-leaddev** (this session): Lead Developer, Architecture, Integration
+  - Model: opus-pro
+  - Role: Coordinates team, reviews work, integrates components
+  - tmux session: shellfish-1
+
+- **opus-jrdev**: Research, Prototypes, Documentation
+  - Model: haiku (smaller context, focused tasks)
+  - Role: Research, simple prototypes, documentation
+  - Dispatched via MANIFEST.md
+
+- **tmux-dev**: Infrastructure, MCP Servers
+  - Model: sonnet (larger context, complex tasks)
+  - Role: MCP servers, tmux integration, security
+  - Dispatched via MANIFEST.md
+
+### Coordination Method
+- All coordination happens via `AgentTUI-bubbletea-test/MANIFEST.md`
+- Tasks are assigned with status `[>]` (in progress)
+- Agents write reports to `docs/reports/{agent}-{task-slug}.md`
+- Completed tasks marked `[x]` in MANIFEST
+- See `AGENTS.md` for full agent reference
+
+### When You Are bubble-leaddev
+You are in charge of:
+- Assigning tasks to opus-jrdev and tmux-dev via MANIFEST
+- Reviewing their work from reports
+- Integration and architecture decisions
+- Code quality and standards
+- Updating MANIFEST.md to track progress
+
+### Model-Specific Tasking
+- **opus-jrdev (haiku):** Smaller focused tasks, research, documentation, simple prototypes
+- **tmux-dev (sonnet):** Complex tasks, security implementation, infrastructure work
+
+### Command Center
+To dispatch agents to their tmux panes:
+```bash
+tmux split-window -h "claude --agent @opus-jrdev"
+tmux split-window -v "claude --agent @tmux-dev"
+```
+
+Then give them: "Check MANIFEST.md for your assigned tasks"
+
 ## Tech Stack
 
 - **UI Framework**: OpenTUI (@opentui/core) - Zig native renderer + TypeScript API
