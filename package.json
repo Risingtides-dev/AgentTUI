@@ -1,5 +1,5 @@
 {
-  "name": "agenttui",
+  "name": "version-compare-tui-gpt5-1",
   "version": "0.1.0",
   "description": "Terminal UI for managing AI coding agents with React Ink",
   "type": "module",
