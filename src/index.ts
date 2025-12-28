@@ -5,11 +5,22 @@
  */
 
 import { createCliRenderer } from '@opentui/core';
+import { showcaseUI } from './components/UIShowcase';
+import chalk from 'chalk';
 
 // Placeholder for future implementation
 async function main(): Promise<void> {
   /* eslint-disable no-console */
-  console.log('AgentTUI v0.1.0');
+  const args = process.argv.slice(2);
+  const showUI = args.includes('--showcase') || args.includes('--ui');
+
+  // If showcase mode, run UI demonstration
+  if (showUI) {
+    await showcaseUI();
+    return;
+  }
+
+  console.log(chalk.bold.cyan('AgentTUI v0.1.0'));
   console.log('================');
   console.log('');
   console.log('Under Construction');
@@ -28,9 +39,9 @@ async function main(): Promise<void> {
   const apiKey = process.env['OPENROUTER_API_KEY'];
   if (apiKey) {
     const masked = `${apiKey.slice(0, 12)}...${apiKey.slice(-4)}`;
-    console.log(`[OK] OPENROUTER_API_KEY found (${masked})`);
+    console.log(chalk.green(`[OK]`) + ` OPENROUTER_API_KEY found (${masked})`);
   } else {
-    console.log('[WARN] OPENROUTER_API_KEY not set');
+    console.log(chalk.yellow('[WARN]') + ' OPENROUTER_API_KEY not set');
     console.log('  Set it with: export OPENROUTER_API_KEY=sk-or-...');
   }
 
@@ -43,17 +54,20 @@ async function main(): Promise<void> {
       useAlternateScreen: false,
     });
 
-    console.log('[OK] OpenTUI renderer initialized');
+    console.log(chalk.green('[OK]') + ' OpenTUI renderer initialized');
 
     // Clean up
     renderer.destroy();
   } catch (error) {
-    console.error('[FAIL] OpenTUI initialization failed:', error);
+    console.error(chalk.red('[FAIL]') + ' OpenTUI initialization failed:', error);
     process.exit(1);
   }
 
   console.log('');
-  console.log('Run `bun run dev` to start development mode.');
+  console.log('Commands:');
+  console.log('  bun run dev              - Start development mode');
+  console.log('  bun run src/index.ts --showcase  - View UI improvements showcase');
+  console.log('');
   /* eslint-enable no-console */
 }
 
